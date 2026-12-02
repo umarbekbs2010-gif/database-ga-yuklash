@@ -1,28 +1,13 @@
 from django.shortcuts import render
+from .models import Car, Kitob
 
-# Create your views here.
+def asosiy(request):
+    return render(request, 'asosiy.html')
 
+def cars_view(request):
+    cars = Car.objects.all()
+    return render(request, 'cars.html', {'cars': cars})
 
-from django.http import HttpResponse
-
-def salom(request):
-    return HttpResponse(" O'zbekiston Respublikasi Surxondaryo viloyati Termiz shahar")
-
-
-
-def oquvchilr(request):
-    context = {}
-    return render(request, 'ari.html', context)
-
-
-
-
-def odamiylik(request):
-    context = {}
-    return render(request, 'personal.html', context)
-
-
-
-def ii(request):
-    context = {}
-    return render(request,'qwer.html', context )
+def kitoblar_view(request):
+    kitoblar = Kitob.objects.all()
+    return render(request, 'kitoblar.html', {'kitoblar': kitoblar})
