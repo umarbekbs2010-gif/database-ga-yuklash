@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitoblar</title>
+</head>
+<body>
+    <a href="{% url 'asosiy' %}">⬅ Asosiy menyu</a>
+    <h1>Kitoblar</h1>
+
+    {% for kitob in kitoblar %}
+        <p>{{ kitob }}</p>
+    {% empty %}
+        <p>Bazadan kitob topilmadi (yoki hali qo'shilmagan).</p>
+    {% endfor %}
+</body>
+</html>

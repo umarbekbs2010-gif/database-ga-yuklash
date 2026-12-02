@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars</title>
+</head>
+<body>
+    <a href="{% url 'asosiy' %}">⬅ Asosiy menyu</a>
+    <h1>Cars</h1>
+
+    {% for car in cars %}
+        <p>{{ car }}</p>
+    {% empty %}
+        <p>Bazadan car topilmadi (yoki hali qo'shilmagan).</p>
+    {% endfor %}
+</body>
+</html>
